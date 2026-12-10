@@ -1,0 +1,28 @@
+# ── Elizama Cosméticos — Apache config ────────────────────────────
+DirectoryIndex public/index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquear acesso directo a pastas sensíveis
+    RewriteRule ^includes/  - [F,L]
+    RewriteRule ^faturas/   - [F,L]
+    RewriteRule ^uploads/   - [F,L]
+</IfModule>
+
+# Bloquear ficheiros sensíveis
+<FilesMatch "\.(sql|env|log|sh|md)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Desactivar listagem de directórios
+Options -Indexes
+
+# Cabeçalhos de segurança HTTP
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
