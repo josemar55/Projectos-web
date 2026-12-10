@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesouraria · XM-Transportes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --vermelho:       #C8200E;
+    --vermelho-claro: #E03520;
+    --azul:           #0E2D6B;
+    --azul-medio:     #1A4099;
+    --azul-claro:     #2C5FD4;
+    --branco:         #FFFFFF;
+    --fundo:          #F2F5FB;
+    --fundo2:         #E6ECF8;
+    --texto:          #0A1830;
+    --subtexto:       #4A5D80;
+    --borda:          rgba(14,45,107,0.10);
+    --verde:          #16A34A;
+    --verde-fundo:    #DCFCE7;
+    --amarelo:        #D97706;
+    --amarelo-fundo:  #FEF3C7;
+    --sidebar:        220px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    overflow-x: hidden;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ══ SIDEBAR ══ */
+  .sidebar {
+    width: var(--sidebar);
+    background: var(--azul);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow: hidden;
+  }
+
+  .sidebar::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .sidebar-logo {
+    position: relative; z-index: 1;
+    padding: 24px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--vermelho);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px; color: white;
+    box-shadow: 0 4px 12px rgba(200,32,14,0.4);
+    flex-shrink: 0;
+  }
+
+  .sidebar-logo-texto { line-height: 1; }
+  .sidebar-logo-nome {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px; letter-spacing: 2px; color: white; display: block;
+  }
+  .sidebar-logo-sub {
+    font-size: 9px; letter-spacing: 1.5px;
+    color: #FF7A7A; font-weight: 600;
+    text-transform: uppercase; display: block;
+  }
+
+  .sidebar-secao {
+    position: relative; z-index: 1;
+    padding: 24px 0; flex: 1;
+  }
+
+  .sidebar-label {
+    font-size: 9px; letter-spacing: 2px;
+    color: rgba(255,255,255,0.3); font-weight: 600;
+    text-transform: uppercase; padding: 0 20px; margin-bottom: 6px;
+  }
+
+  .sidebar-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 20px; color: rgba(255,255,255,0.55);
+    text-decoration: none; font-size: 13px; font-weight: 500;
+    transition: all .2s; border-left: 3px solid transparent;
+  }
+
+  .sidebar-link:hover {
+    color: white; background: rgba(255,255,255,0.06);
+    border-left-color: rgba(255,255,255,0.2);
+  }
+
+  .sidebar-link.ativo {
+    color: white; background: rgba(255,255,255,0.1);
+    border-left-color: var(--vermelho);
+  }
+
+  .sidebar-link .icone { font-size: 16px; width: 20px; text-align: center; }
+
+  .sidebar-notif {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--vermelho); color: white;
+    font-size: 10px; font-weight: 700;
+    width: 18px; height: 18px; border-radius: 50%;
+    margin-left: auto;
+  }
+
+  .sidebar-rodape {
+    position: relative; z-index: 1;
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .sidebar-utilizador {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .utilizador-avatar {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+
+  .utilizador-nome {
+    font-size: 12px; color: white; font-weight: 600;
+    display: block; line-height: 1;
+  }
+
+  .utilizador-cargo {
+    font-size: 10px; color: rgba(255,255,255,0.4);
+    letter-spacing: .5px;
+  }
+
+  .btn-sair {
+    display: block; margin-top: 10px;
+    text-align: center; padding: 8px;
+    background: rgba(200,32,14,0.2);
+    border: 1px solid rgba(200,32,14,0.3);
+    border-radius: 7px; color: #FF7A7A;
+    font-size: 11px; font-weight: 600;
+    text-decoration: none; letter-spacing: .5px;
+    transition: all .2s;
+  }
+
+  .btn-sair:hover { background: rgba(200,32,14,0.35); color: white; }
+
+  /* ══ CONTEÚDO PRINCIPAL ══ */
+  .main {
+    margin-left: var(--sidebar);
+    flex: 1; padding: 32px 36px;
+    min-height: 100vh;
+  }
+
+  /* Topbar */
+  .topbar {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  .topbar-titulo h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 2px; color: var(--azul);
+  }
+
+  .topbar-titulo p {
+    font-size: 13px; color: var(--subtexto); font-weight: 300; margin-top: 2px;
+  }
+
+  .topbar-acoes { display: flex; align-items: center; gap: 12px; }
+
+  .badge-live {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--verde-fundo);
+    border: 1px solid #86EFAC;
+    border-radius: 100px; padding: 6px 14px;
+    font-size: 11px; font-weight: 600; color: var(--verde);
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  .badge-live span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--verde); box-shadow: 0 0 6px var(--verde);
+    animation: pulso 2s infinite;
+  }
+
+  @keyframes pulso { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  .btn-actualizar {
+    background: white; border: 1.5px solid var(--borda);
+    border-radius: 8px; padding: 8px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 600; color: var(--subtexto);
+    cursor: pointer; transition: all .2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .btn-actualizar:hover { border-color: var(--azul); color: var(--azul); }
+
+  /* Stats rápidas */
+  .stats-rapidas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px; margin-bottom: 28px;
+  }
+
+  .stat-card {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 12px; padding: 20px 22px;
+    box-shadow: 0 2px 12px rgba(14,45,107,0.05);
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .stat-card-icone {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+
+  .stat-card-icone.pendente  { background: var(--amarelo-fundo); }
+  .stat-card-icone.confirmado { background: var(--verde-fundo); }
+  .stat-card-icone.rejeitado { background: #FEE2E2; }
+  .stat-card-icone.total     { background: var(--fundo2); }
+
+  .stat-card-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px; letter-spacing: 1px; color: var(--azul); line-height: 1;
+  }
+
+  .stat-card-label {
+    font-size: 11px; color: var(--subtexto);
+    letter-spacing: .5px; text-transform: uppercase; font-weight: 500;
+  }
+
+  /* Filtros */
+  .filtros {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px; flex-wrap: wrap;
+  }
+
+  .filtro-btn {
+    padding: 7px 16px; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+    border: 1.5px solid var(--borda);
+    background: white; color: var(--subtexto);
+    letter-spacing: .5px;
+  }
+
+  .filtro-btn:hover { border-color: var(--azul); color: var(--azul); }
+
+  .filtro-btn.ativo {
+    background: var(--azul); color: white; border-color: var(--azul);
+  }
+
+  .filtro-btn.pendente.ativo  { background: var(--amarelo); border-color: var(--amarelo); }
+  .filtro-btn.confirmado.ativo { background: var(--verde); border-color: var(--verde); }
+  .filtro-btn.rejeitado.ativo { background: var(--vermelho); border-color: var(--vermelho); }
+
+  .filtros-direita { margin-left: auto; }
+
+  .pesquisa-input {
+    background: white; border: 1.5px solid var(--borda);
+    border-radius: 8px; padding: 8px 14px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    color: var(--texto); outline: none; transition: all .2s;
+    width: 220px;
+  }
+
+  .pesquisa-input:focus { border-color: var(--azul-claro); }
+  .pesquisa-input::placeholder { color: #9AAAC0; }
+
+  /* Lista de pagamentos */
+  .pagamentos-lista {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .pagamento-card {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 12px; padding: 20px 24px;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center; gap: 20px;
+    box-shadow: 0 2px 8px rgba(14,45,107,0.04);
+    transition: all .3s;
+    position: relative; overflow: hidden;
+  }
+
+  .pagamento-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px;
+  }
+
+  .pagamento-card.pendente::before  { background: var(--amarelo); }
+  .pagamento-card.confirmado::before { background: var(--verde); }
+  .pagamento-card.rejeitado::before { background: var(--vermelho); }
+
+  .pagamento-card:hover {
+    box-shadow: 0 8px 24px rgba(14,45,107,0.1);
+    transform: translateY(-1px);
+  }
+
+  /* Método de pagamento */
+  .metodo-icone {
+    width: 48px; height: 48px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+
+  .metodo-icone.multicaixa   { background: #FEF3C7; }
+  .metodo-icone.transferencia { background: var(--fundo2); }
+
+  /* Info do pagamento */
+  .pagamento-info { min-width: 0; }
+
+  .pagamento-cliente {
+    font-size: 14px; font-weight: 600; color: var(--texto);
+    margin-bottom: 3px;
+  }
+
+  .pagamento-detalhe {
+    font-size: 12px; color: var(--subtexto); font-weight: 300;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+
+  .pagamento-detalhe span {
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  .pagamento-rota {
+    background: var(--fundo2);
+    border-radius: 4px; padding: 2px 8px;
+    font-size: 11px; font-weight: 600; color: var(--azul);
+    letter-spacing: .5px;
+  }
+
+  /* Valor */
+  .pagamento-valor {
+    text-align: right; flex-shrink: 0;
+  }
+
+  .valor-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 1px; color: var(--azul); line-height: 1;
+  }
+
+  .valor-moeda { font-size: 11px; color: var(--subtexto); margin-top: 2px; }
+
+  .estado-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 100px;
+    font-size: 10px; font-weight: 700; letter-spacing: .5px;
+    text-transform: uppercase; margin-top: 6px;
+  }
+
+  .estado-badge.pendente   { background: var(--amarelo-fundo); color: var(--amarelo); }
+  .estado-badge.confirmado { background: var(--verde-fundo);   color: var(--verde); }
+  .estado-badge.rejeitado  { background: #FEE2E2;              color: var(--vermelho); }
+
+  .estado-badge::before {
+    content: ''; width: 5px; height: 5px;
+    border-radius: 50%; background: currentColor;
+  }
+
+  /* Acções */
+  .pagamento-acoes {
+    display: flex; flex-direction: column; gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .btn-confirmar {
+    background: var(--verde); color: white; border: none;
+    border-radius: 7px; padding: 8px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all .2s;
+    white-space: nowrap;
+  }
+
+  .btn-confirmar:hover {
+    background: #15803D;
+    box-shadow: 0 4px 12px rgba(22,163,74,0.35);
+  }
+
+  .btn-rejeitar {
+    background: white; color: var(--vermelho);
+    border: 1.5px solid rgba(200,32,14,0.25);
+    border-radius: 7px; padding: 7px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+    white-space: nowrap;
+  }
+
+  .btn-rejeitar:hover { background: #FEE2E2; border-color: var(--vermelho); }
+
+  .btn-ver {
+    background: white; color: var(--subtexto);
+    border: 1.5px solid var(--borda);
+    border-radius: 7px; padding: 7px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+    white-space: nowrap; text-align: center;
+  }
+
+  .btn-ver:hover { border-color: var(--azul); color: var(--azul); }
+
+  /* Acções desactivadas (já processado) */
+  .processado-label {
+    font-size: 11px; color: var(--subtexto);
+    font-weight: 300; text-align: center;
+    font-style: italic;
+  }
+
+  /* ══ MODAL ══ */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(10,24,48,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    align-items: center; justify-content: center;
+  }
+
+  .modal-overlay.aberto { display: flex; }
+
+  .modal {
+    background: white; border-radius: 16px;
+    padding: 36px; width: 100%; max-width: 500px;
+    box-shadow: 0 24px 64px rgba(14,45,107,0.25);
+    animation: fadeUp .3s ease both;
+    margin: 20px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-titulo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 2px;
+    color: var(--azul); margin-bottom: 4px;
+  }
+
+  .modal-sub {
+    font-size: 13px; color: var(--subtexto);
+    font-weight: 300; margin-bottom: 24px;
+  }
+
+  .modal-linha {
+    display: flex; justify-content: space-between;
+    align-items: center; padding: 10px 0;
+    border-bottom: 1px solid var(--borda);
+    font-size: 13px;
+  }
+
+  .modal-linha:last-of-type { border-bottom: none; }
+  .modal-linha-label { color: var(--subtexto); font-weight: 500; }
+  .modal-linha-valor { color: var(--texto); font-weight: 600; }
+
+  .modal-total {
+    background: var(--fundo); border-radius: 10px;
+    padding: 16px; margin: 16px 0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .modal-total-label { font-size: 12px; color: var(--subtexto); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  .modal-total-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; color: var(--azul); letter-spacing: 1px;
+  }
+
+  .modal-acoes { display: flex; gap: 10px; margin-top: 20px; }
+
+  .modal-btn-confirmar {
+    flex: 1; background: var(--verde); color: white; border: none;
+    border-radius: 9px; padding: 13px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: all .2s;
+  }
+
+  .modal-btn-confirmar:hover { background: #15803D; }
+
+  .modal-btn-rejeitar {
+    flex: 1; background: white; color: var(--vermelho);
+    border: 1.5px solid rgba(200,32,14,0.3);
+    border-radius: 9px; padding: 13px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+  }
+
+  .modal-btn-rejeitar:hover { background: #FEE2E2; }
+
+  .modal-btn-fechar {
+    background: white; color: var(--subtexto);
+    border: 1.5px solid var(--borda);
+    border-radius: 9px; padding: 13px 20px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+  }
+
+  .modal-btn-fechar:hover { border-color: var(--azul); color: var(--azul); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--azul); color: white;
+    border-radius: 10px; padding: 14px 20px;
+    font-size: 13px; font-weight: 500;
+    box-shadow: 0 8px 24px rgba(14,45,107,0.3);
+    transform: translateY(100px); opacity: 0;
+    transition: all .3s ease; z-index: 300;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .toast.visivel { transform: translateY(0); opacity: 1; }
+  .toast.sucesso { background: var(--verde); }
+  .toast.erro    { background: var(--vermelho); }
+
+  /* Vazio */
+  .lista-vazia {
+    text-align: center; padding: 60px 20px;
+    color: var(--subtexto);
+  }
+
+  .lista-vazia .emoji { font-size: 48px; margin-bottom: 12px; }
+  .lista-vazia p { font-size: 14px; font-weight: 300; }
+
+  /* ══ RESPONSIVO ══ */
+  @media (max-width: 900px) {
+    .sidebar { width: 64px; }
+    .sidebar-logo-texto, .sidebar-label,
+    .sidebar-link span:not(.icone):not(.sidebar-notif),
+    .sidebar-utilizador > div, .btn-sair { display: none; }
+    .sidebar-link { justify-content: center; padding: 14px; border-left: none; border-bottom: 3px solid transparent; }
+    .sidebar-link.ativo { border-bottom-color: var(--vermelho); border-left: none; }
+    .sidebar-rodape { padding: 12px 0; display: flex; justify-content: center; }
+    .main { margin-left: 64px; padding: 24px 20px; }
+    .stats-rapidas { grid-template-columns: repeat(2, 1fr); }
+    .pagamento-card { grid-template-columns: auto 1fr; }
+    .pagamento-valor, .pagamento-acoes { grid-column: 2; }
+  }
+
+  @media (max-width: 600px) {
+    .stats-rapidas { grid-template-columns: 1fr 1fr; }
+    .pagamento-card { grid-template-columns: 1fr; gap: 12px; }
+    .metodo-icone { display: none; }
+    .topbar { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .topbar-acoes { width: 100%; }
+    .pagamento-acoes { flex-direction: row; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-logo">
+    <div class="logo-icon">XM</div>
+    <div class="sidebar-logo-texto">
+      <span class="sidebar-logo-nome">XM-Transportes</span>
+      <span class="sidebar-logo-sub">Tesouraria</span>
+    </div>
+  </a>
+
+  <div class="sidebar-secao">
+    <div class="sidebar-label">Principal</div>
+    <a href="tesouraria.html" class="sidebar-link ativo">
+      <span class="icone">💳</span>
+      <span>Pagamentos</span>
+      <span class="sidebar-notif" id="notif-count">3</span>
+    </a>
+    <a href="#" class="sidebar-link">
+      <span class="icone">🎟️</span>
+      <span>Bilhetes Emitidos</span>
+    </a>
+    <a href="#" class="sidebar-link">
+      <span class="icone">📊</span>
+      <span>Relatórios</span>
+    </a>
+
+    <div class="sidebar-label" style="margin-top:20px;">Configurações</div>
+    <a href="index.html" class="sidebar-link">
+      <span class="icone">🌐</span>
+      <span>Ver Site</span>
+    </a>
+  </div>
+
+  <div class="sidebar-rodape">
+    <div class="sidebar-utilizador">
+      <div class="utilizador-avatar">👤</div>
+      <div>
+        <span class="utilizador-nome">Tesoureiro</span>
+        <span class="utilizador-cargo">Acesso Restrito</span>
+      </div>
+    </div>
+    <a href="logout.php" class="btn-sair">Sair</a>
+  </div>
+</aside>
+
+<!-- CONTEÚDO -->
+<main class="main">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-titulo">
+      <h1>Pagamentos</h1>
+      <p>Confirme os pagamentos pendentes e emita os bilhetes.</p>
+    </div>
+    <div class="topbar-acoes">
+      <div class="badge-live"><span></span> Em tempo real</div>
+      <button class="btn-actualizar" onclick="actualizarLista()">↻ Actualizar</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-rapidas">
+    <div class="stat-card">
+      <div class="stat-card-icone pendente">⏳</div>
+      <div>
+        <div class="stat-card-val" id="total-pendente">3</div>
+        <div class="stat-card-label">Pendentes</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icone confirmado">✅</div>
+      <div>
+        <div class="stat-card-val" id="total-confirmado">12</div>
+        <div class="stat-card-label">Confirmados Hoje</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icone rejeitado">❌</div>
+      <div>
+        <div class="stat-card-val" id="total-rejeitado">1</div>
+        <div class="stat-card-label">Rejeitados Hoje</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icone total">💰</div>
+      <div>
+        <div class="stat-card-val" id="total-valor">245K</div>
+        <div class="stat-card-label">Total Recebido (Kz)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filtros">
+    <button class="filtro-btn ativo" onclick="filtrar('todos', this)">Todos</button>
+    <button class="filtro-btn pendente" onclick="filtrar('pendente', this)">⏳ Pendentes</button>
+    <button class="filtro-btn confirmado" onclick="filtrar('confirmado', this)">✅ Confirmados</button>
+    <button class="filtro-btn rejeitado" onclick="filtrar('rejeitado', this)">❌ Rejeitados</button>
+    <div class="filtros-direita">
+      <input class="pesquisa-input" type="text" placeholder="🔍 Pesquisar cliente ou referência…" oninput="pesquisar(this.value)">
+    </div>
+  </div>
+
+  <!-- Lista de pagamentos -->
+  <div class="pagamentos-lista" id="lista-pagamentos"></div>
+
+</main>
+
+<!-- MODAL DETALHE -->
+<div class="modal-overlay" id="modal-overlay" onclick="fecharModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-titulo" id="modal-titulo">Detalhe do Pagamento</div>
+    <div class="modal-sub" id="modal-sub"></div>
+
+    <div id="modal-linhas"></div>
+
+    <div class="modal-total">
+      <span class="modal-total-label">Total a Pagar</span>
+      <span class="modal-total-val" id="modal-total-val"></span>
+    </div>
+
+    <div class="modal-acoes" id="modal-acoes"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  let filtroActivo = "todos";
+  let pesquisaActiva = "";
+  let pagamentoActivo = null;
+  let dadosActuais = [];
+
+  function formatarValor(val) {
+    return parseFloat(val).toLocaleString("pt-AO") + " Kz";
+  }
+
+  function carregarEstatisticas() {
+    fetch("tesouraria.php?acao=estatisticas")
+      .then(res => res.json())
+      .then(resp => {
+        if (!resp.sucesso) return;
+        const d = resp.dados;
+        document.getElementById("total-pendente").textContent   = d.pendentes;
+        document.getElementById("total-confirmado").textContent = d.confirmados_hoje;
+        document.getElementById("total-rejeitado").textContent  = d.rejeitados_hoje;
+        document.getElementById("total-valor").textContent      = (d.total_hoje / 1000).toFixed(0) + "K";
+        document.getElementById("notif-count").textContent      = d.pendentes;
+      })
+      .catch(() => {});
+  }
+
+  function carregarLista() {
+    const url = `tesouraria.php?acao=listar&estado=${filtroActivo}&pesquisa=${encodeURIComponent(pesquisaActiva)}`;
+    fetch(url)
+      .then(res => res.json())
+      .then(resp => {
+        if (!resp.sucesso) return;
+        dadosActuais = resp.dados;
+        renderLista(dadosActuais);
+      })
+      .catch(() => {
+        document.getElementById("lista-pagamentos").innerHTML =
+          `<div class="lista-vazia"><div class="emoji">⚠️</div><p>Erro ao carregar. Verifique se o XAMPP está activo.</p></div>`;
+      });
+  }
+
+  function renderLista(dados) {
+    const lista = document.getElementById("lista-pagamentos");
+    if (!dados || dados.length === 0) {
+      lista.innerHTML = `<div class="lista-vazia"><div class="emoji">📭</div><p>Nenhum pagamento encontrado.</p></div>`;
+      return;
+    }
+    lista.innerHTML = dados.map(p => {
+      const valor = parseFloat(p.valor_total);
+      const hora  = p.hora_partida ? p.hora_partida.substring(0, 5) : "";
+      const dataViagem = p.data_viagem ? new Date(p.data_viagem).toLocaleDateString("pt-PT") : "";
+      const horaPag = p.criado_em ? p.criado_em.substring(11, 16) : "";
+      return `
+      <div class="pagamento-card ${p.estado}" id="card-${p.id}">
+        <div class="metodo-icone ${p.metodo_pagamento}">${p.metodo_pagamento === "multicaixa" ? "📱" : "🏦"}</div>
+        <div class="pagamento-info">
+          <div class="pagamento-cliente">${p.cliente}</div>
+          <div class="pagamento-detalhe">
+            <span>${p.email}</span>
+            <span class="pagamento-rota">${p.origem} → ${p.destino}</span>
+            <span>✈ ${dataViagem} às ${hora}</span>
+            <span>🎟 ${p.quantidade} bilhete${p.quantidade > 1 ? "s" : ""}</span>
+            <span>🕐 ${horaPag}</span>
+          </div>
+          <div class="estado-badge ${p.estado}">${p.estado === "pendente" ? "Pendente" : p.estado === "confirmado" ? "Confirmado" : "Rejeitado"}</div>
+        </div>
+        <div class="pagamento-valor">
+          <div class="valor-num">${(valor/1000).toFixed(0)}K</div>
+          <div class="valor-moeda">${formatarValor(valor)}</div>
+        </div>
+        <div class="pagamento-acoes">
+          ${p.estado === "pendente" ? `
+            <button class="btn-confirmar" onclick="abrirModal('${p.id}')">✅ Confirmar</button>
+            <button class="btn-rejeitar" onclick="rejeitar('${p.id}')">❌ Rejeitar</button>
+            <button class="btn-ver" onclick="abrirModal('${p.id}')">Ver detalhes</button>
+          ` : `
+            <button class="btn-ver" onclick="abrirModal('${p.id}')">Ver detalhes</button>
+            <div class="processado-label">Já processado</div>
+          `}
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function filtrar(estado, btn) {
+    filtroActivo = estado;
+    document.querySelectorAll(".filtro-btn").forEach(b => b.classList.remove("ativo"));
+    btn.classList.add("ativo");
+    carregarLista();
+  }
+
+  function pesquisar(val) {
+    pesquisaActiva = val;
+    carregarLista();
+  }
+
+  function abrirModal(id) {
+    const p = dadosActuais.find(x => x.id == id);
+    if (!p) return;
+    pagamentoActivo = p;
+    const hora = p.hora_partida ? p.hora_partida.substring(0, 5) : "";
+    const dataViagem = p.data_viagem ? new Date(p.data_viagem).toLocaleDateString("pt-PT") : "";
+    document.getElementById("modal-titulo").textContent = "Detalhe do Pagamento";
+    document.getElementById("modal-sub").textContent    = `Referência: ${p.referencia_pagamento}`;
+    document.getElementById("modal-total-val").textContent = formatarValor(p.valor_total);
+    document.getElementById("modal-linhas").innerHTML = `
+      <div class="modal-linha"><span class="modal-linha-label">Cliente</span><span class="modal-linha-valor">${p.cliente}</span></div>
+      <div class="modal-linha"><span class="modal-linha-label">Email</span><span class="modal-linha-valor">${p.email}</span></div>
+      <div class="modal-linha"><span class="modal-linha-label">Método</span><span class="modal-linha-valor">${p.metodo_pagamento === "multicaixa" ? "📱 Multicaixa Express" : "🏦 Transferência Bancária"}</span></div>
+      <div class="modal-linha"><span class="modal-linha-label">Referência</span><span class="modal-linha-valor">${p.referencia_pagamento}</span></div>
+      <div class="modal-linha"><span class="modal-linha-label">Rota</span><span class="modal-linha-valor">${p.origem} → ${p.destino}</span></div>
+      <div class="modal-linha"><span class="modal-linha-label">Data da Viagem</span><span class="modal-linha-valor">${dataViagem} às ${hora}</span></div>
+      <div class="modal-linha"><span class="modal-linha-label">Bilhetes</span><span class="modal-linha-valor">${p.quantidade} bilhete${p.quantidade > 1 ? "s" : ""}</span></div>
+    `;
+    const acoes = document.getElementById("modal-acoes");
+    acoes.innerHTML = p.estado === "pendente" ? `
+      <button class="modal-btn-confirmar" onclick="confirmar('${p.id}')">✅ Confirmar e Emitir Bilhete</button>
+      <button class="modal-btn-rejeitar" onclick="rejeitar('${p.id}')">❌ Rejeitar</button>
+      <button class="modal-btn-fechar" onclick="fecharModal()">Fechar</button>
+    ` : `<button class="modal-btn-fechar" style="width:100%" onclick="fecharModal()">Fechar</button>`;
+    document.getElementById("modal-overlay").classList.add("aberto");
+  }
+
+  function fecharModal(e) {
+    if (!e || e.target === document.getElementById("modal-overlay")) {
+      document.getElementById("modal-overlay").classList.remove("aberto");
+    }
+  }
+
+  function confirmar(id) {
+    const dados = new FormData();
+    dados.append("acao", "confirmar");
+    dados.append("id", id);
+    fetch("tesouraria.php", { method: "POST", body: dados })
+      .then(res => res.json())
+      .then(resp => {
+        document.getElementById("modal-overlay").classList.remove("aberto");
+        mostrarToast(resp.sucesso ? "✅ Pagamento confirmado! Bilhete emitido." : "⚠️ " + resp.mensagem, resp.sucesso ? "sucesso" : "erro");
+        carregarEstatisticas();
+        carregarLista();
+      });
+  }
+
+  function rejeitar(id) {
+    const dados = new FormData();
+    dados.append("acao", "rejeitar");
+    dados.append("id", id);
+    fetch("tesouraria.php", { method: "POST", body: dados })
+      .then(res => res.json())
+      .then(resp => {
+        document.getElementById("modal-overlay").classList.remove("aberto");
+        mostrarToast(resp.sucesso ? "❌ Pagamento rejeitado." : "⚠️ " + resp.mensagem, "erro");
+        carregarEstatisticas();
+        carregarLista();
+      });
+  }
+
+  function actualizarLista() {
+    mostrarToast("🔄 A actualizar…", "");
+    carregarEstatisticas();
+    carregarLista();
+  }
+
+  function mostrarToast(msg, tipo) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.className   = "toast visivel " + tipo;
+    setTimeout(() => { toast.className = "toast"; }, 3500);
+  }
+
+  carregarEstatisticas();
+  carregarLista();
+  setInterval(() => { carregarEstatisticas(); carregarLista(); }, 30000);
+</script>
+</body>
+</html>

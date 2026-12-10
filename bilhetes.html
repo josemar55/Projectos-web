@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Comprar Bilhete</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+
+<body>
+
+<header>
+<h1>XM-Transportes</h1>
+
+<nav>
+<a href="index.html">Início</a>
+<a href="horarios.html">Horários</a>
+<a href="precos.html">Preços</a>
+<a href="bilhetes.html">Bilhetes</a>
+<a href="login.html">Login</a>
+</nav>
+</header>
+
+<h2 class="titulo">Compra de Bilhete</h2>
+
+<form class="form" onsubmit="comprar()">
+
+<input type="text" placeholder="Nome do cliente" required>
+
+<select required>
+<option>Origem</option>
+<option>Luanda</option>
+<option>Benguela</option>
+</select>
+
+<select required>
+<option>Destino</option>
+<option>Huambo</option>
+<option>Lobito</option>
+</select>
+
+<input type="date" required>
+
+<button type="submit">Comprar</button>
+
+</form>
+
+</body>
+</html>
